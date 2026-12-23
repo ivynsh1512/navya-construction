@@ -143,9 +143,23 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#E7DFCE] pt-8 text-xs text-[#5B6778] md:flex-row">
-          <p>
-            © {currentYear} {BUSINESS.name}. All rights reserved.
-          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+            <p>
+              © {currentYear} {BUSINESS.name}. All rights reserved.
+            </p>
+            <span className="hidden sm:inline text-[#CBD5E1]">|</span>
+            <p>
+              Designed and Developed by{" "}
+              <a
+                href="https://hotelflexi.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#1E3A5F] hover:text-[#C58E17] underline underline-offset-4 transition-colors"
+              >
+                HotelFlexi
+              </a>
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-5">
             {FOOTER_LEGAL.map((item) => (
               <Link

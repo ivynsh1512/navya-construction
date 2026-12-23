@@ -4,6 +4,7 @@ import { SERVICES } from "@/data/services";
 import { LOCATION_PAGES } from "@/data/locations";
 import { PROJECTS } from "@/data/projects";
 import { BLOG_POSTS } from "@/data/blogs";
+import { SEO_GUIDE_PAGES } from "@/data/seoGuides";
 
 export const dynamic = "force-static";
 
@@ -72,12 +73,20 @@ export async function GET(
       break;
 
     case "services.xml":
-      entries = SERVICES.map((s) => ({
-        loc: `${BUSINESS.siteUrl}/${s.slug}/`,
-        lastmod: now,
-        changefreq: "monthly",
-        priority: "0.9",
-      }));
+      entries = [
+        ...SERVICES.map((s) => ({
+          loc: `${BUSINESS.siteUrl}/${s.slug}/`,
+          lastmod: now,
+          changefreq: "monthly",
+          priority: "0.9",
+        })),
+        ...SEO_GUIDE_PAGES.map((g) => ({
+          loc: `${BUSINESS.siteUrl}/${g.slug}/`,
+          lastmod: now,
+          changefreq: "monthly",
+          priority: "0.9",
+        })),
+      ];
       break;
 
     case "locations.xml":
