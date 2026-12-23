@@ -49,16 +49,16 @@ export default async function ProjectDetailPage({
     <>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
 
-      <section className="bg-[#071D38] text-white py-14 sm:py-18">
+      <section className="bright-hero-pattern border-b border-[#E7DFCE] py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <Breadcrumbs items={breadcrumbs} light />
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0C66B] mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
             {project.category} · {project.status}
           </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-bold text-white max-w-4xl">
+          <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#1E3A5F] max-w-4xl">
             {project.title}
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-white/80">
+          <p className="mt-3 text-sm sm:text-base text-[#5B6778]">
             Location Context: {project.location}
           </p>
         </div>
@@ -71,9 +71,9 @@ export default async function ProjectDetailPage({
             {project.images.map((img) => (
               <figure
                 key={img.src}
-                className="overflow-hidden rounded-lg border border-[#E5E0D3] bg-[#F8F5EC]"
+                className="overflow-hidden rounded-xl border border-[#E7DFCE] bg-[#FAF7F0]"
               >
-                <div className="relative aspect-[4/3] w-full bg-[#071D38]">
+                <div className="relative aspect-[4/3] w-full bg-[#FAF7F0]">
                   <Image
                     src={img.src}
                     alt={img.alt}

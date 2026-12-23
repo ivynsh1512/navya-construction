@@ -25,16 +25,16 @@ export default function ProjectsPage() {
     <>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
 
-      <section className="bg-[#071D38] text-white py-14 sm:py-18">
+      <section className="bright-hero-pattern border-b border-[#E7DFCE] py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <Breadcrumbs items={breadcrumbs} light />
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0C66B] mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
             Visual Portfolio
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white">
+          <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1E3A5F]">
             Construction &amp; Hospitality Showcases
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-white/80 leading-relaxed">
+          <p className="mt-4 max-w-2xl text-base text-[#334155] leading-relaxed">
             Explore supplied project photographs illustrating multi-bay resort
             wings, steel roof truss framing, exterior lighting elevations, and
             landscaped swimming pool courtyards.
@@ -48,9 +48,9 @@ export default function ProjectsPage() {
             {PROJECTS.map((project) => (
               <article
                 key={project.slug}
-                className="flex flex-col overflow-hidden rounded-lg border border-[#E5E0D3] bg-white hover:shadow-lg transition-shadow"
+                className="flex flex-col overflow-hidden rounded-xl border border-[#E7DFCE] bg-white hover:shadow-lg transition-shadow"
               >
-                <div className="relative h-60 w-full bg-[#071D38]">
+                <div className="relative h-60 w-full bg-[#FAF7F0]">
                   <Image
                     src={project.images[0].src}
                     alt={project.images[0].alt}
@@ -58,7 +58,7 @@ export default function ProjectsPage() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover"
                   />
-                  <span className="absolute top-3 left-3 rounded bg-[#071D38]/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#F0C66B]">
+                  <span className="absolute top-3 left-3 rounded-full bg-white/95 border border-[#D9A62E]/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#1E3A5F]">
                     {project.category}
                   </span>
                 </div>

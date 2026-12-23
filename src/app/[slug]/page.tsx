@@ -96,7 +96,7 @@ function ServicePageView({ service }: { service: ServiceItem }) {
       />
 
       {/* Hero */}
-      <section className="relative bg-[#071D38] text-white py-14 sm:py-20 overflow-hidden">
+      <section className="relative bright-hero-pattern border-b border-[#E7DFCE] py-14 sm:py-20 overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src={service.heroImage}
@@ -104,26 +104,26 @@ function ServicePageView({ service }: { service: ServiceItem }) {
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-25"
+            className="object-cover opacity-20"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071D38] via-[#071D38]/92 to-[#071D38]/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF8] via-[#FFFDF8]/92 to-[#FAF7F0]/75" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
-          <Breadcrumbs items={breadcrumbs} light />
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0C66B] mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
             {service.category}
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white max-w-4xl">
+          <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1E3A5F] max-w-4xl">
             {service.h1}
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-white/85 leading-relaxed">
+          <p className="mt-4 max-w-2xl text-base text-[#334155] leading-relaxed">
             {service.intro}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a
               href={BUSINESS.phoneHref}
-              className="inline-flex items-center gap-2 rounded-md bg-[#D9A62E] px-5 py-3 text-sm font-semibold text-[#071D38] hover:bg-[#F0C66B]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#D9A62E] px-5 py-3 text-sm font-semibold text-[#1E293B] hover:bg-[#F5D782] shadow-sm"
             >
               <Phone className="h-4 w-4" />
               Call {BUSINESS.phoneDisplay}
@@ -132,9 +132,9 @@ function ServicePageView({ service }: { service: ServiceItem }) {
               href={buildWhatsAppUrl(waMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-md border border-[#1E3A5F]/20 bg-white px-5 py-3 text-sm font-semibold text-[#1E3A5F] hover:border-[#D9A62E]"
             >
-              <MessageCircle className="h-4 w-4 text-[#F0C66B]" />
+              <MessageCircle className="h-4 w-4 text-[#D9A62E]" />
               WhatsApp Enquiry
             </a>
           </div>
@@ -309,7 +309,7 @@ function LocationPageView({ loc }: { loc: LocationLandingPage }) {
       />
 
       {/* Hero */}
-      <section className="relative bg-[#071D38] text-white py-14 sm:py-20 overflow-hidden">
+      <section className="relative bright-hero-pattern border-b border-[#E7DFCE] py-14 sm:py-20 overflow-hidden">
         <div className="absolute inset-0">
           <Image
             src={service.heroImage}
@@ -317,27 +317,27 @@ function LocationPageView({ loc }: { loc: LocationLandingPage }) {
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-25"
+            className="object-cover opacity-20"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071D38] via-[#071D38]/92 to-[#071D38]/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF8] via-[#FFFDF8]/92 to-[#FAF7F0]/75" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
-          <Breadcrumbs items={breadcrumbs} light />
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F0C66B] mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
             <MapPin className="h-3.5 w-3.5" />
             {area.regionLabel}
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white max-w-4xl">
+          <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1E3A5F] max-w-4xl">
             {loc.h1}
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-white/85 leading-relaxed">
+          <p className="mt-4 max-w-2xl text-base text-[#334155] leading-relaxed">
             {loc.introParagraph}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a
               href={BUSINESS.phoneHref}
-              className="inline-flex items-center gap-2 rounded-md bg-[#D9A62E] px-5 py-3 text-sm font-semibold text-[#071D38] hover:bg-[#F0C66B]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#D9A62E] px-5 py-3 text-sm font-semibold text-[#1E293B] hover:bg-[#F5D782] shadow-sm"
             >
               <Phone className="h-4 w-4" />
               Call {BUSINESS.phoneDisplay}
@@ -346,9 +346,9 @@ function LocationPageView({ loc }: { loc: LocationLandingPage }) {
               href={buildWhatsAppUrl(waMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-md border border-[#1E3A5F]/20 bg-white px-5 py-3 text-sm font-semibold text-[#1E3A5F] hover:border-[#D9A62E]"
             >
-              <MessageCircle className="h-4 w-4 text-[#F0C66B]" />
+              <MessageCircle className="h-4 w-4 text-[#D9A62E]" />
               WhatsApp for {area.name}
             </a>
           </div>

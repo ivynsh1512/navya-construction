@@ -231,16 +231,16 @@ export default function FaqHubPage() {
     <>
       <JsonLd data={[buildBreadcrumbSchema(breadcrumbs), buildFaqSchema(allFaqs)]} />
 
-      <section className="bg-[#071D38] text-white py-14 sm:py-18">
+      <section className="bright-hero-pattern border-b border-[#E7DFCE] py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <Breadcrumbs items={breadcrumbs} light />
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0C66B] mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
             Answer Centre
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white">
+          <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1E3A5F]">
             Frequently Asked Questions
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-white/80 leading-relaxed">
+          <p className="mt-4 max-w-2xl text-base text-[#334155] leading-relaxed">
             Clear answers on resort, hotel, residential, commercial, civil, and
             renovation construction across Haridwar, Rishikesh, and Dehradun.
           </p>

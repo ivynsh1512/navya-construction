@@ -63,8 +63,8 @@ export function BlogBrowser({
             onClick={() => setSelectedCategory("All")}
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               selectedCategory === "All"
-                ? "bg-[#071D38] text-white"
-                : "bg-white border border-[#E5E0D3] text-[#182638] hover:border-[#D9A62E]"
+                ? "bg-[#D9A62E] text-[#1E293B]"
+                : "bg-white border border-[#E7DFCE] text-[#1E293B] hover:border-[#D9A62E]"
             }`}
           >
             All ({posts.length})
@@ -76,8 +76,8 @@ export function BlogBrowser({
               onClick={() => setSelectedCategory(cat)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#071D38] text-white"
-                  : "bg-white border border-[#E5E0D3] text-[#182638] hover:border-[#D9A62E]"
+                  ? "bg-[#D9A62E] text-[#1E293B]"
+                  : "bg-white border border-[#E7DFCE] text-[#1E293B] hover:border-[#D9A62E]"
               }`}
             >
               {cat}

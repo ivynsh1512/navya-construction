@@ -26,16 +26,16 @@ export default function AboutUsPage() {
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
 
       {/* Page Header */}
-      <section className="bg-[#071D38] text-white py-14 sm:py-18">
+      <section className="bright-hero-pattern border-b border-[#E7DFCE] py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <Breadcrumbs items={breadcrumbs} light />
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0C66B] mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
             {BUSINESS.tagline}
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white max-w-3xl">
+          <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1E3A5F] max-w-3xl">
             About Navya Construction
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-white/80 leading-relaxed">
+          <p className="mt-4 max-w-2xl text-base text-[#334155] leading-relaxed">
             A dedicated construction and civil contracting partner serving
             Haridwar, Rishikesh, and Dehradun across residential, commercial,
             resort, and hotel developments.
@@ -123,10 +123,10 @@ export default function AboutUsPage() {
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 rounded-md bg-[#071D38] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0B2748]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#D9A62E] px-5 py-3 text-sm font-semibold text-[#1E293B] hover:bg-[#F5D782]"
             >
               Explore All Services
-              <ArrowRight className="h-4 w-4 text-[#F0C66B]" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href={BUSINESS.phoneHref}

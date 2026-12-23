@@ -78,9 +78,9 @@ export function ReviewForm() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md bg-[#071D38] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B2748]"
+            className="inline-flex items-center gap-2 rounded-md bg-[#D9A62E] px-4 py-2.5 text-sm font-semibold text-[#1E293B] hover:bg-[#F5D782]"
           >
-            <MessageCircle className="h-4 w-4 text-[#F0C66B]" />
+            <MessageCircle className="h-4 w-4" />
             Send Feedback on WhatsApp
           </a>
           <a
@@ -250,9 +250,9 @@ export function ReviewForm() {
 
       <button
         type="submit"
-        className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#071D38] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#0B2748] transition-colors cursor-pointer"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#D9A62E] px-6 py-3.5 text-sm font-semibold text-[#1E293B] hover:bg-[#F5D782] transition-colors cursor-pointer shadow-sm"
       >
-        <MessageCircle className="h-4 w-4 text-[#F0C66B]" />
+        <MessageCircle className="h-4 w-4" />
         Send Feedback via WhatsApp
       </button>
     </form>

@@ -76,26 +76,26 @@ export default async function BlogArticlePage({
       />
 
       <article>
-        <header className="bg-[#071D38] text-white py-14 sm:py-18">
+        <header className="bright-hero-pattern border-b border-[#E7DFCE] py-14 sm:py-18">
           <div className="mx-auto max-w-4xl px-4 lg:px-8">
-            <Breadcrumbs items={breadcrumbs} light />
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0C66B] mb-3">
+            <Breadcrumbs items={breadcrumbs} />
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-3">
               {post.category}
             </p>
-            <h1 className="font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
+            <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#1E3A5F] leading-tight">
               {post.title}
             </h1>
-            <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-white/75">
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-[#5B6778]">
               <span className="inline-flex items-center gap-1.5">
-                <User className="h-3.5 w-3.5 text-[#F0C66B]" />
+                <User className="h-3.5 w-3.5 text-[#D9A62E]" />
                 Navya Construction Editorial Team
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-[#F0C66B]" />
+                <Calendar className="h-3.5 w-3.5 text-[#D9A62E]" />
                 Published: {post.publishedAt} (Updated: {post.updatedAt})
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-[#F0C66B]" />
+                <Clock className="h-3.5 w-3.5 text-[#D9A62E]" />
                 {post.readTime}
               </span>
             </div>
@@ -103,7 +103,7 @@ export default async function BlogArticlePage({
         </header>
 
         <div className="mx-auto max-w-4xl px-4 py-12 lg:px-8 space-y-10">
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#E5E0D3] bg-[#071D38]">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#E7DFCE] bg-[#FAF7F0]">
             <Image
               src={post.heroImage}
               alt={post.title}
@@ -169,10 +169,10 @@ export default async function BlogArticlePage({
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href={post.relatedServiceHref}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#071D38] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B2748]"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#D9A62E] px-4 py-2 text-xs font-semibold text-[#1E293B] hover:bg-[#F5D782]"
               >
                 {post.relatedServiceLabel}
-                <ArrowRight className="h-3.5 w-3.5 text-[#F0C66B]" />
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href={post.relatedLocationHref}

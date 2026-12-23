@@ -23,16 +23,16 @@ export default function ContactUsPage() {
     <>
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
 
-      <section className="bg-[#071D38] text-white py-14 sm:py-18">
+      <section className="bright-hero-pattern border-b border-[#E7DFCE] py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <Breadcrumbs items={breadcrumbs} light />
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0C66B] mb-2">
+          <Breadcrumbs items={breadcrumbs} />
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
             Direct Project Enquiries
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white">
+          <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1E3A5F]">
             Contact Navya Construction
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-white/80 leading-relaxed">
+          <p className="mt-4 max-w-2xl text-base text-[#334155] leading-relaxed">
             Discuss your residential, commercial, resort, hotel, or civil
             construction project in Haridwar, Rishikesh, or Dehradun directly
             with {BUSINESS.representative}.
@@ -102,9 +102,9 @@ export default function ContactUsPage() {
                 <div className="pt-4 border-t border-[#E5E0D3] flex flex-col gap-3">
                   <a
                     href={BUSINESS.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-[#071D38] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0B2748]"
+                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#1E3A5F]/20 bg-white px-5 py-3 text-sm font-semibold text-[#1E3A5F] hover:border-[#D9A62E]"
                   >
-                    <Phone className="h-4 w-4 text-[#F0C66B]" />
+                    <Phone className="h-4 w-4 text-[#D9A62E]" />
                     Call {BUSINESS.phoneDisplay}
                   </a>
                   <a

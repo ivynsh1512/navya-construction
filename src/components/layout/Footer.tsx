@@ -1,43 +1,27 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Phone, MessageCircle, MapPin, User } from "lucide-react";
 import { BUSINESS, buildWhatsAppUrl } from "@/data/business";
 import { FOOTER_SERVICES, FOOTER_LOCATIONS, FOOTER_LEGAL } from "@/data/navigation";
+import { NavyaLogo } from "@/components/common/NavyaLogo";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#071D38] text-white border-t border-[#D9A62E]/30 pb-20 md:pb-0">
+    <footer className="bg-[#FAF7F0] text-[#1E293B] border-t border-[#E7DFCE] pb-20 md:pb-0">
       <div className="mx-auto max-w-7xl px-4 py-14 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div>
-            <Link href="/" className="inline-flex items-center gap-3 mb-4">
-              <div className="relative h-12 w-16 overflow-hidden rounded border border-[#D9A62E]/50 bg-[#0B2748]">
-                <Image
-                  src="/images/brand/navya-construction-logo.jpg"
-                  alt="Navya Construction logo"
-                  fill
-                  sizes="64px"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <span className="block font-display text-2xl font-bold text-white">
-                  Navya Construction
-                </span>
-                <span className="block text-xs tracking-widest uppercase text-[#F0C66B]">
-                  {BUSINESS.tagline}
-                </span>
-              </div>
+            <Link href="/" className="inline-block mb-4">
+              <NavyaLogo />
             </Link>
-            <p className="text-sm leading-relaxed text-white/75 mb-5">
+            <p className="text-sm leading-relaxed text-[#5B6778] mb-5">
               Construction and civil works contractor serving Haridwar, Rishikesh,
               and Dehradun in Uttarakhand — delivering resort, hotel, residential,
               commercial, and renovation projects.
             </p>
-            <div className="space-y-2.5 text-sm text-white/85">
+            <div className="space-y-2.5 text-sm text-[#334155]">
               <div className="flex items-center gap-2.5">
                 <User className="h-4 w-4 text-[#D9A62E] shrink-0" aria-hidden="true" />
                 <span>Contact: {BUSINESS.representative}</span>
@@ -46,7 +30,7 @@ export function Footer() {
                 <Phone className="h-4 w-4 text-[#D9A62E] shrink-0" aria-hidden="true" />
                 <a
                   href={BUSINESS.phoneHref}
-                  className="hover:text-[#F0C66B] transition-colors font-medium"
+                  className="hover:text-[#C58E17] transition-colors font-semibold text-[#1E3A5F]"
                 >
                   {BUSINESS.phoneDisplay}
                 </a>
@@ -60,15 +44,15 @@ export function Footer() {
 
           {/* Services Column */}
           <div>
-            <h3 className="font-display text-lg font-semibold text-[#F0C66B] mb-4">
+            <h3 className="font-display text-lg font-bold text-[#1E3A5F] mb-4">
               Construction Services
             </h3>
-            <ul className="space-y-2.5 text-sm text-white/75">
+            <ul className="space-y-2.5 text-sm text-[#5B6778]">
               {FOOTER_SERVICES.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-white hover:underline underline-offset-4 transition-colors"
+                    className="hover:text-[#1E3A5F] hover:underline underline-offset-4 transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -77,7 +61,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/services"
-                  className="font-medium text-[#F0C66B] hover:text-white transition-colors"
+                  className="font-semibold text-[#C58E17] hover:text-[#1E3A5F] transition-colors"
                 >
                   View All Services →
                 </Link>
@@ -87,15 +71,15 @@ export function Footer() {
 
           {/* Locations Column */}
           <div>
-            <h3 className="font-display text-lg font-semibold text-[#F0C66B] mb-4">
+            <h3 className="font-display text-lg font-bold text-[#1E3A5F] mb-4">
               Service Locations
             </h3>
-            <ul className="space-y-2.5 text-sm text-white/75">
+            <ul className="space-y-2.5 text-sm text-[#5B6778]">
               {FOOTER_LOCATIONS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-white hover:underline underline-offset-4 transition-colors"
+                    className="hover:text-[#1E3A5F] hover:underline underline-offset-4 transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -104,7 +88,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/locations"
-                  className="font-medium text-[#F0C66B] hover:text-white transition-colors"
+                  className="font-semibold text-[#C58E17] hover:text-[#1E3A5F] transition-colors"
                 >
                   All Location Pages →
                 </Link>
@@ -114,32 +98,32 @@ export function Footer() {
 
           {/* Quick Links & Direct Enquiry */}
           <div>
-            <h3 className="font-display text-lg font-semibold text-[#F0C66B] mb-4">
+            <h3 className="font-display text-lg font-bold text-[#1E3A5F] mb-4">
               Company &amp; Resources
             </h3>
-            <ul className="space-y-2.5 text-sm text-white/75 mb-6">
+            <ul className="space-y-2.5 text-sm text-[#5B6778] mb-6">
               <li>
-                <Link href="/about-us" className="hover:text-white transition-colors">
+                <Link href="/about-us" className="hover:text-[#1E3A5F] transition-colors">
                   About Navya Construction
                 </Link>
               </li>
               <li>
-                <Link href="/projects" className="hover:text-white transition-colors">
+                <Link href="/projects" className="hover:text-[#1E3A5F] transition-colors">
                   Project Portfolio
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-white transition-colors">
+                <Link href="/blog" className="hover:text-[#1E3A5F] transition-colors">
                   Construction Resource Centre
                 </Link>
               </li>
               <li>
-                <Link href="/review" className="hover:text-white transition-colors">
+                <Link href="/review" className="hover:text-[#1E3A5F] transition-colors">
                   Client Feedback &amp; Reviews
                 </Link>
               </li>
               <li>
-                <Link href="/contact-us" className="hover:text-white transition-colors">
+                <Link href="/contact-us" className="hover:text-[#1E3A5F] transition-colors">
                   Contact &amp; Quote Request
                 </Link>
               </li>
@@ -149,7 +133,7 @@ export function Footer() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#D9A62E] px-4 py-2.5 text-sm font-semibold text-[#071D38] hover:bg-[#F0C66B] transition-colors"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#D9A62E] px-4 py-2.5 text-sm font-semibold text-[#1E293B] hover:bg-[#F5D782] transition-colors shadow-sm"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               WhatsApp Enquiry
@@ -158,7 +142,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-xs text-white/65 md:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#E7DFCE] pt-8 text-xs text-[#5B6778] md:flex-row">
           <p>
             © {currentYear} {BUSINESS.name}. All rights reserved.
           </p>
@@ -167,7 +151,7 @@ export function Footer() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="hover:text-white transition-colors"
+                className="hover:text-[#1E3A5F] transition-colors"
               >
                 {item.label}
               </Link>

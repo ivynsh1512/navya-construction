@@ -22,13 +22,24 @@ export function buildPageMetadata({
   modifiedTime,
   noIndex = false,
 }: PageMetadataInput): Metadata {
-  const normalizedPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
-  const canonicalUrl = `${BUSINESS.siteUrl}${normalizedPath}`;
+  const normalizedPath =
+    path === "/" ? "/" : path.endsWith("/") ? path : `${path.startsWith("/") ? path : `/${path}`}/`;
+  const canonicalUrl = `${BUSINESS.siteUrl}${normalizedPath === "/" ? "" : normalizedPath}`;
   const imageUrl = image.startsWith("http") ? image : `${BUSINESS.siteUrl}${image}`;
 
   return {
     title,
     description,
+    keywords: [
+      "Navya Construction",
+      "Construction Company in Haridwar",
+      "Construction Company in Rishikesh",
+      "Construction Company in Dehradun",
+      "Resort Construction Uttarakhand",
+      "Hotel Construction Contractor",
+      "Residential Construction Uttarakhand",
+      "Civil Contractor Haridwar Rishikesh Dehradun",
+    ],
     alternates: {
       canonical: canonicalUrl,
     },

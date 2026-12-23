@@ -94,9 +94,9 @@ export function QuoteForm({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md bg-[#071D38] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B2748]"
+            className="inline-flex items-center gap-2 rounded-md bg-[#D9A62E] px-4 py-2.5 text-sm font-semibold text-[#1E293B] hover:bg-[#F5D782]"
           >
-            <MessageCircle className="h-4 w-4 text-[#F0C66B]" />
+            <MessageCircle className="h-4 w-4" />
             Open WhatsApp Enquiry
           </a>
           <a
@@ -244,8 +244,8 @@ export function QuoteForm({
               key={method}
               className={`inline-flex cursor-pointer items-center gap-2 rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 preferredContact === method
-                  ? "border-[#071D38] bg-[#071D38] text-white"
-                  : "border-[#E5E0D3] bg-white text-[#182638] hover:bg-[#F8F5EC]"
+                  ? "border-[#D9A62E] bg-[#D9A62E] text-[#1E293B]"
+                  : "border-[#E5E0D3] bg-white text-[#182638] hover:bg-[#FAF7F0]"
               }`}
             >
               <input
@@ -280,14 +280,14 @@ export function QuoteForm({
       <div className="flex flex-col sm:flex-row gap-3">
         <button
           type="submit"
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#071D38] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#0B2748] transition-colors cursor-pointer"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#D9A62E] px-6 py-3.5 text-sm font-semibold text-[#1E293B] hover:bg-[#F5D782] transition-colors cursor-pointer shadow-sm"
         >
-          <MessageCircle className="h-4 w-4 text-[#F0C66B]" aria-hidden="true" />
+          <MessageCircle className="h-4 w-4" aria-hidden="true" />
           Send Quote via WhatsApp
         </button>
         <a
           href={BUSINESS.phoneHref}
-          className="inline-flex items-center justify-center gap-2 rounded-md border border-[#071D38]/25 bg-white px-5 py-3.5 text-sm font-semibold text-[#071D38] hover:bg-[#F8F5EC] transition-colors"
+          className="inline-flex items-center justify-center gap-2 rounded-md border border-[#E7DFCE] bg-[#FAF7F0] px-5 py-3.5 text-sm font-semibold text-[#1E3A5F] hover:border-[#D9A62E] transition-colors"
         >
           <Phone className="h-4 w-4 text-[#D9A62E]" aria-hidden="true" />
           Call Now

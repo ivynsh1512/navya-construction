@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --navy-primary: #071D38;
-  --navy-secondary: #0B2748;
+  --surface-white: #FFFFFF;
+  --surface-ivory: #FAF7F0;
+  --surface-sand: #F4EDE0;
   --gold-primary: #D9A62E;
-  --gold-light: #F0C66B;
-  --ivory-bg: #F8F5EC;
-  --white: #FFFFFF;
-  --text-dark: #182638;
-  --text-muted: #687586;
-  --border-subtle: #E5E0D3;
+  --gold-rich: #C58E17;
+  --gold-light: #F5D782;
+  --brand-blue: #1E3A5F;
+  --text-dark: #1E293B;
+  --text-muted: #5B6778;
+  --border-subtle: #E7DFCE;
 }
 
 @theme inline {
-  --color-navy: var(--navy-primary);
-  --color-navy-light: var(--navy-secondary);
+  --color-navy: var(--brand-blue);
   --color-gold: var(--gold-primary);
   --color-gold-light: var(--gold-light);
-  --color-ivory: var(--ivory-bg);
+  --color-ivory: var(--surface-ivory);
   --color-ink: var(--text-dark);
   --color-muted: var(--text-muted);
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
@@ -29,7 +29,7 @@ html {
 }
 
 body {
-  background-color: var(--white);
+  background-color: var(--surface-white);
   color: var(--text-dark);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -40,10 +40,10 @@ h1, h2, h3, .font-display {
   font-family: var(--font-display);
 }
 
-.architectural-grid {
-  background-image: linear-gradient(to right, rgba(7, 29, 56, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(7, 29, 56, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+.bright-hero-pattern {
+  background-color: #FFFDF8;
+  background-image: radial-gradient(circle at 85% 20%, rgba(240, 198, 107, 0.18), transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(30, 58, 95, 0.05), transparent 40%);
 }
 
 @media (prefers-reduced-motion: reduce) {

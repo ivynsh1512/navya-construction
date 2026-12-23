@@ -27,9 +27,9 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = buildPageMetadata({
   title:
-    "Navya Construction | Resort, Hotel, Residential & Commercial Construction in Uttarakhand",
+    "Navya Construction | Resort, Hotel, Residential & Commercial Construction in Haridwar, Rishikesh & Dehradun",
   description:
-    "Navya Construction delivers professional resort, hotel, residential, commercial, civil construction, and renovation services across Haridwar, Rishikesh, and Dehradun, Uttarakhand.",
+    "Trusted construction company in Haridwar, Rishikesh, and Dehradun, Uttarakhand. Navya Construction specializes in resort construction, hotel construction, custom homes, villas, commercial buildings, civil work, and renovations.",
   path: "/",
 });
 
@@ -88,7 +88,7 @@ const HOMEPAGE_FAQS = [
   {
     question: "Which areas in Uttarakhand does Navya Construction serve?",
     answer:
-      "Navya Construction serves Haridwar, Rishikesh, Dehradun, and confirmed surrounding corridors in Uttarakhand, India.",
+      "Navya Construction serves Haridwar, Rishikesh, Dehradun, and confirmed surrounding corridors in Uttarakhand, India—including Tapovan, Shyampur, Raiwala, Shivalik Nagar, Jwalapur, Kankhal, Rajpur Road, Sahastradhara Road, and Doiwala.",
   },
   {
     question: "What types of construction projects do you undertake?",
@@ -98,12 +98,12 @@ const HOMEPAGE_FAQS = [
   {
     question: "Do you specialize in resort and hospitality construction?",
     answer:
-      "Yes. Alongside residential, commercial, and civil works, Navya Construction has a strong focus on resort, hotel, and hospitality construction—including guest room wings, pitched steel-truss roofs, swimming pool civil work, and landscaped courtyards.",
+      "Yes. Alongside residential, commercial, and civil works, Navya Construction focuses strongly on resort, hotel, and hospitality construction—including guest room wings, pitched steel-truss roofs, swimming pool civil work, and landscaped courtyards.",
   },
   {
     question: "How can I request a construction quote or site visit?",
     answer:
-      "You can call Nawab Ansari directly at +91 88648 49626, send your plot details on WhatsApp, or submit the quote request form on this website to schedule a site assessment.",
+      "You can call Nawab Ansari directly at +91 88648 49626, send your plot details on WhatsApp, or use the quote form on this website to format your enquiry directly to WhatsApp.",
   },
   {
     question: "Do you offer both turnkey and civil structure contracts?",
@@ -117,91 +117,73 @@ export default function HomePage() {
     <>
       <JsonLd data={buildFaqSchema(HOMEPAGE_FAQS)} />
 
-      {/* Section 2: Hero */}
-      <section className="relative bg-[#071D38] text-white overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/services/hero-resort-uttarakhand.jpg"
-            alt="Luxury boutique resort architecture in Uttarakhand foothills"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-35"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071D38] via-[#071D38]/90 to-[#071D38]/55" />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-24 lg:px-8 lg:py-28">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      {/* Section 2: Bright Sunlit Architectural Hero */}
+      <section className="relative bright-hero-pattern border-b border-[#E7DFCE] overflow-hidden">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:py-18 lg:px-8 lg:py-22">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#D9A62E]/40 bg-[#0B2748]/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F0C66B] mb-6">
-                Haridwar · Rishikesh · Dehradun
+              <p className="inline-flex items-center gap-2 rounded-full border border-[#D9A62E]/50 bg-[#FFFDF7] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#C58E17] mb-5 shadow-xs">
+                Haridwar · Rishikesh · Dehradun · Uttarakhand
               </p>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1E3A5F] leading-[1.08]">
                 Building Exceptional Spaces.{" "}
-                <span className="text-[#F0C66B]">Creating Lasting Value.</span>
+                <span className="text-[#C58E17]">Creating Lasting Value.</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-white/85">
-                From residential and commercial developments to resort and
-                hospitality construction, Navya Construction delivers
-                professional construction solutions across Haridwar, Rishikesh,
-                and Dehradun.
+              <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#334155]">
+                From custom residential homes and commercial complexes to
+                boutique resorts and hotel developments, Navya Construction
+                delivers dependable civil engineering and turnkey building
+                solutions across Haridwar, Rishikesh, and Dehradun.
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                <Link
-                  href="/contact-us#quote-form"
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-[#D9A62E] px-6 py-3.5 text-sm font-semibold text-[#071D38] hover:bg-[#F0C66B] transition-colors shadow-lg"
+              <div className="mt-7 flex flex-col sm:flex-row gap-3.5">
+                <a
+                  href={buildWhatsAppUrl(
+                    "Hello Navya Construction, I would like to request a construction quote in Uttarakhand."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-[#D9A62E] px-6 py-3.5 text-sm font-semibold text-[#1E293B] hover:bg-[#F5D782] transition-colors shadow-sm"
                 >
-                  Request a Construction Quote
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Request Quote on WhatsApp
+                </a>
+                <a
+                  href={BUSINESS.phoneHref}
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-[#1E3A5F]/20 bg-white px-6 py-3.5 text-sm font-semibold text-[#1E3A5F] hover:border-[#D9A62E] transition-colors"
+                >
+                  <Phone className="h-4 w-4 text-[#D9A62E]" aria-hidden="true" />
+                  Call {BUSINESS.phoneDisplay}
+                </a>
                 <Link
                   href="/projects"
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-md px-4 py-3.5 text-sm font-semibold text-[#1E3A5F] hover:text-[#C58E17] transition-colors"
                 >
-                  Explore Our Projects
+                  Explore Projects
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
 
-              <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-white/15 pt-8 text-sm">
-                <div>
-                  <span className="block text-xs uppercase tracking-wider text-[#F0C66B]">
-                    Core Focus
-                  </span>
-                  <span className="mt-1 block font-semibold text-white">
-                    Resorts, Hotels &amp; Homes
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-xs uppercase tracking-wider text-[#F0C66B]">
-                    Direct Contact
-                  </span>
-                  <a
-                    href={BUSINESS.phoneHref}
-                    className="mt-1 block font-semibold text-white hover:text-[#F0C66B]"
-                  >
-                    {BUSINESS.phoneDisplay}
-                  </a>
-                </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <span className="block text-xs uppercase tracking-wider text-[#F0C66B]">
-                    Representative
-                  </span>
-                  <span className="mt-1 block font-semibold text-white">
-                    {BUSINESS.representative}
-                  </span>
-                </div>
+              {/* Daylight Resort Visual Banner */}
+              <div className="mt-8 relative aspect-[16/8] w-full overflow-hidden rounded-xl border border-[#E7DFCE] shadow-md bg-[#FAF7F0]">
+                <Image
+                  src="/images/services/hero-resort-uttarakhand.jpg"
+                  alt="Boutique resort architecture in the sunlit foothills of Rishikesh, Uttarakhand"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover"
+                />
               </div>
             </div>
 
-            {/* Quick Quote Card */}
+            {/* Bright Quick Quote Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-xl border border-[#D9A62E]/35 bg-white p-6 sm:p-7 text-[#182638] shadow-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D9A62E]">
-                  Project Consultation
+              <div className="rounded-2xl border border-[#D9A62E]/40 bg-white p-6 sm:p-8 text-[#1E293B] shadow-lg">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C58E17]">
+                  Direct Consultation · {BUSINESS.representative}
                 </p>
-                <h2 className="font-display text-2xl font-bold text-[#071D38] mt-1 mb-4">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1E3A5F] mt-1 mb-4">
                   Request a Site Assessment &amp; Quote
                 </h2>
                 <QuoteForm compact />
@@ -212,25 +194,25 @@ export default function HomePage() {
       </section>
 
       {/* Section 3: Business Introduction */}
-      <section className="py-16 sm:py-20 bg-[#F8F5EC] border-b border-[#E5E0D3]">
+      <section className="py-16 sm:py-20 bg-white border-b border-[#E7DFCE]">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-center">
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9A62E] mb-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
                 About Navya Construction
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#071D38] leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1E3A5F] leading-tight">
                 Your Trusted Construction Partner in Uttarakhand
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#182638]">
+              <p className="mt-4 text-base leading-relaxed text-[#334155]">
                 Navya Construction is a construction and civil works contractor
                 serving property owners, hospitality promoters, and families
-                across Haridwar, Rishikesh, and Dehradun. Under the leadership of{" "}
-                <strong>{BUSINESS.representative}</strong>, we execute
-                residential construction, commercial buildings, resort and hotel
-                developments, civil works, and structural renovations.
+                across Haridwar, Rishikesh, and Dehradun. Under the direct
+                leadership of <strong>{BUSINESS.representative}</strong>, we
+                execute residential construction, commercial buildings, resort and
+                hotel developments, civil works, and structural renovations.
               </p>
-              <p className="mt-4 text-base leading-relaxed text-[#687586]">
+              <p className="mt-4 text-base leading-relaxed text-[#5B6778]">
                 Whether you are planning a multi-bay boutique resort with a
                 courtyard pool in Rishikesh, a pilgrim-friendly hotel in
                 Haridwar, or a custom family villa in Dehradun, we focus on
@@ -240,16 +222,16 @@ export default function HomePage() {
               <div className="mt-7 flex flex-wrap gap-4">
                 <Link
                   href="/about-us"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#071D38] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0B2748] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#D9A62E] px-5 py-3 text-sm font-semibold text-[#1E293B] hover:bg-[#F5D782] transition-colors"
                 >
                   Learn More About Us
-                  <ArrowRight className="h-4 w-4 text-[#F0C66B]" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md border border-[#071D38]/25 bg-white px-5 py-3 text-sm font-semibold text-[#071D38] hover:bg-[#F8F5EC] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-md border border-[#E7DFCE] bg-[#FAF7F0] px-5 py-3 text-sm font-semibold text-[#1E3A5F] hover:border-[#D9A62E] transition-colors"
                 >
                   <MessageCircle className="h-4 w-4 text-[#D9A62E]" />
                   Chat on WhatsApp
@@ -259,7 +241,7 @@ export default function HomePage() {
 
             <div className="lg:col-span-6">
               <div className="grid grid-cols-2 gap-4">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-[#E5E0D3] shadow-sm">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E7DFCE] shadow-sm">
                   <Image
                     src="/images/projects/resort-pool-courtyard-uttarakhand.jpg"
                     alt="Two-story resort wing and swimming pool courtyard in Uttarakhand"
@@ -268,7 +250,7 @@ export default function HomePage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-[#E5E0D3] shadow-sm mt-6">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E7DFCE] shadow-sm mt-6">
                   <Image
                     src="/images/projects/resort-steel-roof-truss-framing.jpg"
                     alt="Hospitality building steel roof truss framing and balcony railings"
@@ -284,20 +266,20 @@ export default function HomePage() {
       </section>
 
       {/* Section 4: Services */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="py-16 sm:py-20 bg-[#FAF7F0]">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9A62E] mb-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
                 Our Capabilities
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#071D38]">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
                 Comprehensive Construction Services
               </h2>
             </div>
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#071D38] hover:text-[#D9A62E] transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A5F] hover:text-[#C58E17] transition-colors"
             >
               Explore All 26+ Specialized Services
               <ArrowRight className="h-4 w-4" />
@@ -311,9 +293,9 @@ export default function HomePage() {
                 <Link
                   key={service.href}
                   href={service.href}
-                  className="group flex flex-col overflow-hidden rounded-lg border border-[#E5E0D3] bg-white hover:border-[#D9A62E] hover:shadow-lg transition-all"
+                  className="group flex flex-col overflow-hidden rounded-xl border border-[#E7DFCE] bg-white hover:border-[#D9A62E] hover:shadow-lg transition-all"
                 >
-                  <div className="relative h-48 w-full overflow-hidden bg-[#071D38]">
+                  <div className="relative h-48 w-full overflow-hidden bg-[#FAF7F0]">
                     <Image
                       src={service.image}
                       alt={service.title}
@@ -325,14 +307,14 @@ export default function HomePage() {
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center gap-2.5 mb-2">
                       <Icon className="h-5 w-5 text-[#D9A62E]" aria-hidden="true" />
-                      <h3 className="font-display text-2xl font-bold text-[#071D38]">
+                      <h3 className="font-display text-2xl font-bold text-[#1E3A5F]">
                         {service.title}
                       </h3>
                     </div>
-                    <p className="text-sm leading-relaxed text-[#687586] flex-1">
+                    <p className="text-sm leading-relaxed text-[#5B6778] flex-1">
                       {service.description}
                     </p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#071D38] group-hover:text-[#D9A62E]">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#C58E17] group-hover:text-[#1E3A5F]">
                       View Service Details
                       <ArrowRight className="h-4 w-4" />
                     </span>
@@ -344,14 +326,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 5: Why Choose Navya Construction */}
-      <section className="py-16 sm:py-20 bg-[#071D38] text-white">
+      {/* Section 5: Why Choose Navya Construction (Bright Warm Ivory/Gold) */}
+      <section className="py-16 sm:py-20 bg-white border-y border-[#E7DFCE]">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0C66B] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
               Why Navya Construction
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
               Focused Execution Across Residential, Commercial &amp; Hospitality Builds
             </h2>
           </div>
@@ -385,13 +367,13 @@ export default function HomePage() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="rounded-lg border border-white/15 bg-[#0B2748] p-6"
+                className="rounded-xl border border-[#E7DFCE] bg-[#FAF7F0]/70 p-6"
               >
-                <CheckCircle2 className="h-6 w-6 text-[#F0C66B] mb-3" aria-hidden="true" />
-                <h3 className="font-display text-xl font-bold text-white mb-2">
+                <CheckCircle2 className="h-6 w-6 text-[#D9A62E] mb-3" aria-hidden="true" />
+                <h3 className="font-display text-xl font-bold text-[#1E3A5F] mb-2">
                   {item.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-white/75">{item.desc}</p>
+                <p className="text-sm leading-relaxed text-[#5B6778]">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -399,20 +381,20 @@ export default function HomePage() {
       </section>
 
       {/* Section 6: Featured Projects */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="py-16 sm:py-20 bg-[#FAF7F0]">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9A62E] mb-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
                 Portfolio Showcase
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#071D38]">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
                 Featured Construction &amp; Resort Showcases
               </h2>
             </div>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#071D38] hover:text-[#D9A62E]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A5F] hover:text-[#C58E17]"
             >
               View Full Portfolio
               <ArrowRight className="h-4 w-4" />
@@ -423,9 +405,9 @@ export default function HomePage() {
             {PROJECTS.map((project) => (
               <article
                 key={project.slug}
-                className="flex flex-col overflow-hidden rounded-lg border border-[#E5E0D3] bg-white hover:shadow-md transition-shadow"
+                className="flex flex-col overflow-hidden rounded-xl border border-[#E7DFCE] bg-white hover:shadow-md transition-shadow"
               >
-                <div className="relative h-56 w-full bg-[#071D38]">
+                <div className="relative h-56 w-full bg-[#FAF7F0]">
                   <Image
                     src={project.images[0].src}
                     alt={project.images[0].alt}
@@ -433,28 +415,28 @@ export default function HomePage() {
                     sizes="(max-width: 1024px) 100vw, 33vw"
                     className="object-cover"
                   />
-                  <span className="absolute top-3 left-3 rounded bg-[#071D38]/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#F0C66B]">
+                  <span className="absolute top-3 left-3 rounded-full bg-white/95 border border-[#D9A62E]/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#1E3A5F] shadow-xs">
                     {project.category}
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="text-xs font-medium text-[#687586] mb-1">
+                  <p className="text-xs font-medium text-[#5B6778] mb-1">
                     {project.location} · {project.status}
                   </p>
-                  <h3 className="font-display text-2xl font-bold text-[#071D38] mb-2">
+                  <h3 className="font-display text-2xl font-bold text-[#1E3A5F] mb-2">
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="hover:text-[#D9A62E] transition-colors"
+                      className="hover:text-[#C58E17] transition-colors"
                     >
                       {project.title}
                     </Link>
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#687586] flex-1">
+                  <p className="text-sm leading-relaxed text-[#5B6778] flex-1">
                     {project.shortDescription}
                   </p>
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#071D38] hover:text-[#D9A62E]"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#C58E17] hover:text-[#1E3A5F]"
                   >
                     Inspect Showcase Details
                     <ArrowRight className="h-4 w-4" />
@@ -467,16 +449,16 @@ export default function HomePage() {
       </section>
 
       {/* Section 7: Locations Served */}
-      <section className="py-16 sm:py-20 bg-[#F8F5EC] border-y border-[#E5E0D3]">
+      <section className="py-16 sm:py-20 bg-white border-y border-[#E7DFCE]">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9A62E] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
               Service Coverage
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#071D38]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
               Serving Haridwar, Rishikesh &amp; Dehradun
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#687586]">
+            <p className="mt-3 text-sm sm:text-base text-[#5B6778]">
               Explore dedicated construction services tailored to each city&apos;s
               terrain, architecture, and local development needs.
             </p>
@@ -486,32 +468,32 @@ export default function HomePage() {
             {BUSINESS.primaryLocations.map((loc) => (
               <div
                 key={loc.slug}
-                className="rounded-lg border border-[#E5E0D3] bg-white p-7 flex flex-col justify-between"
+                className="rounded-xl border border-[#E7DFCE] bg-[#FAF7F0]/60 p-7 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center gap-2 text-[#D9A62E] mb-3">
+                  <div className="flex items-center gap-2 text-[#C58E17] mb-3">
                     <MapPin className="h-5 w-5" aria-hidden="true" />
                     <span className="text-xs font-semibold uppercase tracking-wider">
                       {loc.state}
                     </span>
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-[#071D38] mb-2">
+                  <h3 className="font-display text-2xl font-bold text-[#1E3A5F] mb-2">
                     {loc.name}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#687586]">
+                  <p className="text-sm leading-relaxed text-[#5B6778]">
                     {loc.description}
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-[#E5E0D3] flex flex-wrap gap-3 text-xs font-semibold">
+                <div className="mt-6 pt-4 border-t border-[#E7DFCE] flex flex-wrap gap-3 text-xs font-semibold">
                   <Link
                     href={`/construction-company-in-${loc.slug}`}
-                    className="text-[#071D38] hover:text-[#D9A62E]"
+                    className="text-[#1E3A5F] hover:text-[#C58E17]"
                   >
                     Construction Company →
                   </Link>
                   <Link
                     href={`/resort-construction-in-${loc.slug}`}
-                    className="text-[#071D38] hover:text-[#D9A62E]"
+                    className="text-[#1E3A5F] hover:text-[#C58E17]"
                   >
                     Resort Construction →
                   </Link>
@@ -523,23 +505,23 @@ export default function HomePage() {
           <div className="mt-8 text-center">
             <Link
               href="/locations"
-              className="inline-flex items-center gap-2 rounded-md border border-[#071D38]/25 bg-white px-5 py-2.5 text-sm font-semibold text-[#071D38] hover:bg-[#071D38] hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 rounded-md border border-[#E7DFCE] bg-[#FAF7F0] px-5 py-2.5 text-sm font-semibold text-[#1E3A5F] hover:border-[#D9A62E] transition-colors"
             >
               Browse All 120 Location &amp; Service Pages
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 text-[#D9A62E]" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* Section 8: Construction Process */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="py-16 sm:py-20 bg-[#FAF7F0]">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9A62E] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C58E17] mb-2">
               Proposed Service Workflow
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#071D38]">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1E3A5F]">
               From Initial Consultation to Project Handover
             </h2>
           </div>
@@ -548,15 +530,15 @@ export default function HomePage() {
             {BUSINESS.processSteps.map((item) => (
               <div
                 key={item.step}
-                className="rounded-lg border border-[#E5E0D3] bg-[#F8F5EC]/50 p-6"
+                className="rounded-xl border border-[#E7DFCE] bg-white p-6"
               >
                 <span className="inline-block font-display text-3xl font-bold text-[#D9A62E] mb-2">
                   {item.step}
                 </span>
-                <h3 className="font-display text-xl font-bold text-[#071D38] mb-2">
+                <h3 className="font-display text-xl font-bold text-[#1E3A5F] mb-2">
                   {item.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#687586]">
+                <p className="text-sm leading-relaxed text-[#5B6778]">
                   {item.description}
                 </p>
               </div>
@@ -566,22 +548,22 @@ export default function HomePage() {
       </section>
 
       {/* Section 9: Testimonials & Client Feedback */}
-      <section className="py-16 bg-white border-t border-[#E5E0D3]">
+      <section className="py-16 bg-white border-t border-[#E7DFCE]">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <div className="rounded-xl border border-[#E5E0D3] bg-[#F8F5EC] p-8 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="rounded-2xl border border-[#E7DFCE] bg-[#FAF7F0] p-8 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-2 text-[#D9A62E] mb-2">
+              <div className="flex items-center gap-2 text-[#C58E17] mb-2">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 <span className="text-xs font-semibold uppercase tracking-[0.18em]">
                   Client Reputation &amp; Feedback
                 </span>
               </div>
-              <h2 className="font-display text-3xl font-bold text-[#071D38]">
+              <h2 className="font-display text-3xl font-bold text-[#1E3A5F]">
                 {REVIEW_CONFIG.hasVerifiedAggregateStats
                   ? `${REVIEW_CONFIG.verifiedRatingDisplay} (${REVIEW_CONFIG.verifiedCountDisplay})`
                   : "Verified Client Feedback & Review Platform"}
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-[#687586]">
+              <p className="mt-2 text-sm sm:text-base text-[#5B6778]">
                 {VERIFIED_TESTIMONIALS.length > 0
                   ? "Read verified feedback from residential, commercial, and hospitality clients across Uttarakhand."
                   : "We publish only genuine, client-confirmed testimonials. Visit our review page to read feedback policies or submit feedback on a completed project."}
@@ -590,14 +572,14 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/review"
-                className="inline-flex items-center gap-2 rounded-md bg-[#071D38] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0B2748]"
+                className="inline-flex items-center gap-2 rounded-md bg-[#D9A62E] px-5 py-3 text-sm font-semibold text-[#1E293B] hover:bg-[#F5D782]"
               >
-                <Star className="h-4 w-4 text-[#F0C66B]" />
+                <Star className="h-4 w-4" />
                 Visit Review Page
               </Link>
               <a
                 href={BUSINESS.phoneHref}
-                className="inline-flex items-center gap-2 rounded-md border border-[#071D38]/25 bg-white px-5 py-3 text-sm font-semibold text-[#071D38] hover:bg-white/80"
+                className="inline-flex items-center gap-2 rounded-md border border-[#E7DFCE] bg-white px-5 py-3 text-sm font-semibold text-[#1E3A5F] hover:border-[#D9A62E]"
               >
                 <Phone className="h-4 w-4 text-[#D9A62E]" />
                 Call Us
