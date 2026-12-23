@@ -1,0 +1,506 @@
+import { notFound } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  CheckCircle2,
+  ArrowRight,
+  Phone,
+  MessageCircle,
+  MapPin,
+} from "lucide-react";
+import { BUSINESS, buildWhatsAppUrl } from "@/data/business";
+import { SERVICES, getServiceBySlug, ServiceItem } from "@/data/services";
+import {
+  LOCATION_PAGES,
+  getLocationPageBySlug,
+  LocationLandingPage,
+} from "@/data/locations";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { FaqSection } from "@/components/common/FaqSection";
+import { CtaBanner } from "@/components/common/CtaBanner";
+import { QuoteForm } from "@/components/forms/QuoteForm";
+import {
+  buildBreadcrumbSchema,
+  buildServiceSchema,
+  buildFaqSchema,
+  buildLocalBusinessSchema,
+} from "@/lib/seo/schema";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+
+export function generateStaticParams() {
+  const serviceParams = SERVICES.map((s) => ({ slug: s.slug }));
+  const locationParams = LOCATION_PAGES.map((l) => ({ slug: l.slug }));
+  return [...serviceParams, ...locationParams];
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  const service = getServiceBySlug(slug);
+  if (service) {
+    return buildPageMetadata({
+      title: service.seoTitle,
+      description: service.metaDescription,
+      path: `/${service.slug}`,
+      image: service.heroImage,
+    });
+  }
+
+  const loc = getLocationPageBySlug(slug);
+  if (loc) {
+    return buildPageMetadata({
+      title: loc.seoTitle,
+      description: loc.metaDescription,
+      path: `/${loc.slug}`,
+      image: loc.service.heroImage,
+    });
+  }
+
+  return {};
+}
+
+function ServicePageView({ service }: { service: ServiceItem }) {
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: service.name, path: `/${service.slug}` },
+  ];
+
+  const relatedServices = service.relatedServiceSlugs
+    .map((s) => getServiceBySlug(s))
+    .filter((s): s is ServiceItem => Boolean(s));
+
+  const relatedLocations = service.featuredLocationSlugs
+    .map((l) => getLocationPageBySlug(l))
+    .filter((l): l is LocationLandingPage => Boolean(l));
+
+  const waMessage = `Hello Navya Construction, I am interested in your ${service.name} services in Uttarakhand. Please share more information.`;
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema(breadcrumbs),
+          buildServiceSchema({
+            name: service.name,
+            description: service.metaDescription,
+            path: `/${service.slug}`,
+          }),
+          buildFaqSchema(service.faqs),
+        ]}
+      />
+
+      {/* Hero */}
+      <section className="relative bg-[#071D38] text-white py-14 sm:py-20 overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src={service.heroImage}
+            alt={service.heroImageAlt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-25"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#071D38] via-[#071D38]/92 to-[#071D38]/70" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
+          <Breadcrumbs items={breadcrumbs} light />
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0C66B] mb-2">
+            {service.category}
+          </p>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white max-w-4xl">
+            {service.h1}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-white/85 leading-relaxed">
+            {service.intro}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href={BUSINESS.phoneHref}
+              className="inline-flex items-center gap-2 rounded-md bg-[#D9A62E] px-5 py-3 text-sm font-semibold text-[#071D38] hover:bg-[#F0C66B]"
+            >
+              <Phone className="h-4 w-4" />
+              Call {BUSINESS.phoneDisplay}
+            </a>
+            <a
+              href={buildWhatsAppUrl(waMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20"
+            >
+              <MessageCircle className="h-4 w-4 text-[#F0C66B]" />
+              WhatsApp Enquiry
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* AEO Answer-First Block */}
+      <section className="py-10 bg-[#F8F5EC] border-b border-[#E5E0D3]">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <div className="rounded-xl border border-[#D9A62E]/40 bg-white p-6 sm:p-8">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#071D38] mb-2">
+              {service.answerFirstQuestion}
+            </h2>
+            <p className="text-base leading-relaxed text-[#182638]">
+              {service.answerFirstText}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Scope, Considerations, Benefits & Quote Form */}
+      <section className="py-16 bg-white">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7 space-y-10">
+              <div>
+                <h2 className="font-display text-3xl font-bold text-[#071D38] mb-4">
+                  Scope of Work
+                </h2>
+                <ul className="space-y-3">
+                  {service.scopeOfWork.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-[#182638]">
+                      <CheckCircle2 className="h-5 w-5 text-[#D9A62E] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h2 className="font-display text-3xl font-bold text-[#071D38] mb-4">
+                  Key Construction Considerations
+                </h2>
+                <div className="space-y-3">
+                  {service.considerations.map((note) => (
+                    <div
+                      key={note}
+                      className="rounded-lg border border-[#E5E0D3] bg-[#F8F5EC]/60 p-4 text-sm leading-relaxed text-[#182638]"
+                    >
+                      {note}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h2 className="font-display text-3xl font-bold text-[#071D38] mb-4">
+                  Service Benefits with Navya Construction
+                </h2>
+                <ul className="space-y-3">
+                  {service.benefits.map((b) => (
+                    <li key={b} className="flex items-start gap-3 text-sm sm:text-base text-[#182638]">
+                      <CheckCircle2 className="h-5 w-5 text-[#071D38] shrink-0 mt-0.5" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Internal Links: Locations & Related Services */}
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 pt-4 border-t border-[#E5E0D3]">
+                {relatedLocations.length > 0 && (
+                  <div>
+                    <h3 className="font-display text-xl font-bold text-[#071D38] mb-3">
+                      Available Locations
+                    </h3>
+                    <div className="space-y-2">
+                      {relatedLocations.map((loc) => (
+                        <Link
+                          key={loc.slug}
+                          href={`/${loc.slug}`}
+                          className="flex items-center justify-between rounded-md border border-[#E5E0D3] px-3.5 py-2.5 text-xs font-semibold text-[#071D38] hover:border-[#D9A62E]"
+                        >
+                          <span>{loc.h1}</span>
+                          <ArrowRight className="h-3.5 w-3.5 text-[#D9A62E]" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {relatedServices.length > 0 && (
+                  <div>
+                    <h3 className="font-display text-xl font-bold text-[#071D38] mb-3">
+                      Related Services
+                    </h3>
+                    <div className="space-y-2">
+                      {relatedServices.map((rel) => (
+                        <Link
+                          key={rel.slug}
+                          href={`/${rel.slug}`}
+                          className="flex items-center justify-between rounded-md border border-[#E5E0D3] px-3.5 py-2.5 text-xs font-semibold text-[#071D38] hover:border-[#D9A62E]"
+                        >
+                          <span>{rel.name}</span>
+                          <ArrowRight className="h-3.5 w-3.5 text-[#D9A62E]" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="sticky top-24 rounded-xl border border-[#E5E0D3] bg-[#F8F5EC] p-6 sm:p-7">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D9A62E]">
+                  Request an Estimate
+                </p>
+                <h2 className="font-display text-2xl font-bold text-[#071D38] mt-1 mb-4">
+                  Enquire for {service.name}
+                </h2>
+                <QuoteForm defaultProjectType={service.name} compact />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <FaqSection
+        title={`${service.name} FAQs`}
+        faqs={service.faqs}
+      />
+
+      <CtaBanner whatsappMessage={waMessage} />
+    </>
+  );
+}
+
+function LocationPageView({ loc }: { loc: LocationLandingPage }) {
+  const { area, service } = loc;
+  const faqs = service.faqTemplate(area);
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Locations", path: "/locations" },
+    { name: loc.h1, path: `/${loc.slug}` },
+  ];
+
+  const siblingServicesInArea = LOCATION_PAGES.filter(
+    (p) => p.area.slug === area.slug && p.slug !== loc.slug
+  ).slice(0, 6);
+
+  const sameServiceOtherAreas = LOCATION_PAGES.filter(
+    (p) => p.service.serviceSlug === service.serviceSlug && p.slug !== loc.slug
+  ).slice(0, 6);
+
+  const waMessage = `Hello Navya Construction, I am interested in your ${service.serviceNoun.toLowerCase()} services in ${area.name}. Please share more information.`;
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema(breadcrumbs),
+          buildLocalBusinessSchema([area.name, area.parentCity]),
+          buildServiceSchema({
+            name: `${service.serviceNoun} in ${area.name}`,
+            description: loc.metaDescription,
+            path: `/${loc.slug}`,
+            areaServed: [area.name, area.parentCity],
+          }),
+          buildFaqSchema(faqs),
+        ]}
+      />
+
+      {/* Hero */}
+      <section className="relative bg-[#071D38] text-white py-14 sm:py-20 overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src={service.heroImage}
+            alt={`${service.serviceNoun} in ${area.name}`}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-25"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#071D38] via-[#071D38]/92 to-[#071D38]/70" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 lg:px-8">
+          <Breadcrumbs items={breadcrumbs} light />
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F0C66B] mb-2">
+            <MapPin className="h-3.5 w-3.5" />
+            {area.regionLabel}
+          </p>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white max-w-4xl">
+            {loc.h1}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-white/85 leading-relaxed">
+            {loc.introParagraph}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href={BUSINESS.phoneHref}
+              className="inline-flex items-center gap-2 rounded-md bg-[#D9A62E] px-5 py-3 text-sm font-semibold text-[#071D38] hover:bg-[#F0C66B]"
+            >
+              <Phone className="h-4 w-4" />
+              Call {BUSINESS.phoneDisplay}
+            </a>
+            <a
+              href={buildWhatsAppUrl(waMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20"
+            >
+              <MessageCircle className="h-4 w-4 text-[#F0C66B]" />
+              WhatsApp for {area.name}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* AEO Answer-First */}
+      <section className="py-10 bg-[#F8F5EC] border-b border-[#E5E0D3]">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <div className="rounded-xl border border-[#D9A62E]/40 bg-white p-6 sm:p-8">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#071D38] mb-2">
+              {loc.answerFirstQuestion}
+            </h2>
+            <p className="text-base leading-relaxed text-[#182638]">
+              {loc.answerFirstText}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <section className="py-16 bg-white">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7 space-y-10">
+              <div>
+                <h2 className="font-display text-3xl font-bold text-[#071D38] mb-3">
+                  Local Construction Context in {area.name}
+                </h2>
+                <p className="text-base leading-relaxed text-[#182638]">
+                  {loc.localContextParagraph}
+                </p>
+              </div>
+
+              <div>
+                <h2 className="font-display text-3xl font-bold text-[#071D38] mb-4">
+                  Services Covered in {area.name}
+                </h2>
+                <ul className="space-y-3">
+                  {service.scopeSummary.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-[#182638]">
+                      <CheckCircle2 className="h-5 w-5 text-[#D9A62E] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h2 className="font-display text-3xl font-bold text-[#071D38] mb-4">
+                  Site &amp; Engineering Considerations for {area.name}
+                </h2>
+                <div className="space-y-3">
+                  {area.constructionConsiderations.map((note) => (
+                    <div
+                      key={note}
+                      className="rounded-lg border border-[#E5E0D3] bg-[#F8F5EC]/60 p-4 text-sm leading-relaxed text-[#182638]"
+                    >
+                      {note}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 pt-4 border-t border-[#E5E0D3]">
+                <div>
+                  <h3 className="font-display text-xl font-bold text-[#071D38] mb-3">
+                    More Services in {area.name}
+                  </h3>
+                  <div className="space-y-2">
+                    {siblingServicesInArea.map((p) => (
+                      <Link
+                        key={p.slug}
+                        href={`/${p.slug}`}
+                        className="flex items-center justify-between rounded-md border border-[#E5E0D3] px-3.5 py-2 text-xs font-semibold text-[#071D38] hover:border-[#D9A62E]"
+                      >
+                        <span>{p.h1}</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-[#D9A62E]" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="font-display text-xl font-bold text-[#071D38] mb-3">
+                    {service.serviceNoun} Nearby
+                  </h3>
+                  <div className="space-y-2">
+                    {sameServiceOtherAreas.map((p) => (
+                      <Link
+                        key={p.slug}
+                        href={`/${p.slug}`}
+                        className="flex items-center justify-between rounded-md border border-[#E5E0D3] px-3.5 py-2 text-xs font-semibold text-[#071D38] hover:border-[#D9A62E]"
+                      >
+                        <span>{p.h1}</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-[#D9A62E]" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="sticky top-24 rounded-xl border border-[#E5E0D3] bg-[#F8F5EC] p-6 sm:p-7">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D9A62E]">
+                  Site Visit &amp; Quote
+                </p>
+                <h2 className="font-display text-2xl font-bold text-[#071D38] mt-1 mb-4">
+                  Plan Your Project in {area.name}
+                </h2>
+                <QuoteForm
+                  defaultProjectType={
+                    service.serviceNoun === "Construction Company"
+                      ? "Residential Construction"
+                      : service.serviceNoun
+                  }
+                  defaultLocation={area.parentCity}
+                  compact
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <FaqSection
+        title={`${service.serviceNoun} in ${area.name} — FAQs`}
+        faqs={faqs}
+      />
+
+      <CtaBanner whatsappMessage={waMessage} />
+    </>
+  );
+}
+
+export default async function DynamicLandingPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  const service = getServiceBySlug(slug);
+  if (service) {
+    return <ServicePageView service={service} />;
+  }
+
+  const loc = getLocationPageBySlug(slug);
+  if (loc) {
+    return <LocationPageView loc={loc} />;
+  }
+
+  notFound();
+}
