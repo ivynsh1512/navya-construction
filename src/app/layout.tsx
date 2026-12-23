@@ -34,6 +34,10 @@ export const metadata: Metadata = {
   },
   description:
     "Navya Construction delivers residential, commercial, resort, hotel, civil construction, and renovation services across Haridwar, Rishikesh, and Dehradun, Uttarakhand.",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: [{ url: "/icon.svg", type: "image/svg+xml" }],
+  },
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
     other: process.env.NEXT_PUBLIC_BING_VERIFICATION

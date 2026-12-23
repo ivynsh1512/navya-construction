@@ -117,74 +117,180 @@ export default function HomePage() {
     <>
       <JsonLd data={buildFaqSchema(HOMEPAGE_FAQS)} />
 
-      {/* Section 2: Bright Sunlit Architectural Hero */}
+      {/* Section 2: Eye-Catchy Bright Hero + Instant Visual Work Showcase */}
       <section className="relative bright-hero-pattern border-b border-[#E7DFCE] overflow-hidden">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:py-18 lg:px-8 lg:py-22">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:py-14 lg:px-8 lg:py-18">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#D9A62E]/50 bg-[#FFFDF7] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#C58E17] mb-5 shadow-xs">
-                Haridwar · Rishikesh · Dehradun · Uttarakhand
-              </p>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1E3A5F] leading-[1.08]">
-                Building Exceptional Spaces.{" "}
-                <span className="text-[#C58E17]">Creating Lasting Value.</span>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#D9A62E]/60 bg-[#FFFDF7] px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#C58E17] mb-4 shadow-xs">
+                <span className="h-2 w-2 rounded-full bg-[#D9A62E]" aria-hidden="true" />
+                Haridwar · Rishikesh · Dehradun
+              </div>
+
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-[#1E3A5F] leading-[1.08]">
+                We Build{" "}
+                <span className="text-[#C58E17]">Resorts, Hotels, Homes</span>{" "}
+                &amp; Commercial Spaces
               </h1>
-              <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#334155]">
-                From custom residential homes and commercial complexes to
-                boutique resorts and hotel developments, Navya Construction
-                delivers dependable civil engineering and turnkey building
-                solutions across Haridwar, Rishikesh, and Dehradun.
+
+              <p className="mt-4 max-w-2xl text-sm sm:text-lg leading-relaxed text-[#334155]">
+                Complete civil engineering, RCC framing, steel-truss roofing,
+                swimming pool courtyards, and turnkey building construction in
+                Uttarakhand — led directly by{" "}
+                <strong className="text-[#1E3A5F]">{BUSINESS.representative}</strong>.
               </p>
 
-              <div className="mt-7 flex flex-col sm:flex-row gap-3.5">
+              {/* Quick "What We Build" pills for instant 2-second clarity */}
+              <div className="mt-5 flex flex-wrap gap-2">
+                {[
+                  { label: "Resorts & Pools", href: "/resort-construction" },
+                  { label: "Hotels & Stays", href: "/hotel-construction" },
+                  { label: "Homes & Villas", href: "/residential-construction" },
+                  { label: "Commercial Plazas", href: "/commercial-construction" },
+                  { label: "Civil & Renovation", href: "/civil-construction" },
+                ].map((tag) => (
+                  <Link
+                    key={tag.href}
+                    href={tag.href}
+                    className="rounded-full border border-[#E7DFCE] bg-white px-3 py-1.5 text-xs font-semibold text-[#1E3A5F] hover:border-[#D9A62E] hover:bg-[#FAF7F0] transition-colors"
+                  >
+                    {tag.label}
+                  </Link>
+                ))}
+              </div>
+
+              {/* Primary Mobile & Desktop CTAs */}
+              <div className="mt-6 grid grid-cols-1 sm:flex sm:flex-wrap gap-3">
                 <a
                   href={buildWhatsAppUrl(
-                    "Hello Navya Construction, I would like to request a construction quote in Uttarakhand."
+                    "Hello Navya Construction, I would like to discuss a construction project in Uttarakhand."
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-[#D9A62E] px-6 py-3.5 text-sm font-semibold text-[#1E293B] hover:bg-[#F5D782] transition-colors shadow-sm"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#D9A62E] px-6 py-3.5 text-sm font-bold text-[#1E293B] hover:bg-[#F5D782] transition-colors shadow-sm"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  Request Quote on WhatsApp
+                  WhatsApp for Quote
                 </a>
                 <a
                   href={BUSINESS.phoneHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-[#1E3A5F]/20 bg-white px-6 py-3.5 text-sm font-semibold text-[#1E3A5F] hover:border-[#D9A62E] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#1E3A5F]/20 bg-white px-5 py-3.5 text-sm font-semibold text-[#1E3A5F] hover:border-[#D9A62E] transition-colors"
                 >
                   <Phone className="h-4 w-4 text-[#D9A62E]" aria-hidden="true" />
                   Call {BUSINESS.phoneDisplay}
                 </a>
                 <Link
                   href="/projects"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-md px-4 py-3.5 text-sm font-semibold text-[#1E3A5F] hover:text-[#C58E17] transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-transparent px-3 py-3 text-sm font-semibold text-[#1E3A5F] hover:text-[#C58E17] transition-colors"
                 >
-                  Explore Projects
+                  View Real Site Photos
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
 
-              {/* Daylight Resort Visual Banner */}
-              <div className="mt-8 relative aspect-[16/8] w-full overflow-hidden rounded-xl border border-[#E7DFCE] shadow-md bg-[#FAF7F0]">
-                <Image
-                  src="/images/services/hero-resort-uttarakhand.jpg"
-                  alt="Boutique resort architecture in the sunlit foothills of Rishikesh, Uttarakhand"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="object-cover"
-                />
+              {/* Instant Visual Work Grid — Real Site & Architectural Photos */}
+              <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4">
+                <Link
+                  href="/projects/foothill-resort-wing-and-pool-courtyard"
+                  className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E7DFCE] shadow-sm bg-[#FAF7F0]"
+                >
+                  <Image
+                    src="/images/projects/resort-pool-courtyard-uttarakhand.jpg"
+                    alt="Two-story resort wing and swimming pool built in Uttarakhand"
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 50vw, 30vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-2.5 sm:p-3">
+                    <span className="block text-[11px] sm:text-xs font-bold text-[#F5D782] uppercase tracking-wider">
+                      Resort &amp; Pool
+                    </span>
+                    <span className="block text-xs sm:text-sm font-semibold text-white">
+                      Room Wings &amp; Courtyard
+                    </span>
+                  </div>
+                </Link>
+
+                <Link
+                  href="/projects/steel-roof-truss-and-resort-structural-framing"
+                  className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E7DFCE] shadow-sm bg-[#FAF7F0]"
+                >
+                  <Image
+                    src="/images/projects/resort-steel-roof-truss-framing.jpg"
+                    alt="Steel roof truss framing and masonry civil construction"
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 50vw, 30vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-2.5 sm:p-3">
+                    <span className="block text-[11px] sm:text-xs font-bold text-[#F5D782] uppercase tracking-wider">
+                      Civil &amp; Structure
+                    </span>
+                    <span className="block text-xs sm:text-sm font-semibold text-white">
+                      RCC &amp; Steel Roof Trusses
+                    </span>
+                  </div>
+                </Link>
+
+                <Link
+                  href="/residential-construction"
+                  className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E7DFCE] shadow-sm bg-[#FAF7F0]"
+                >
+                  <Image
+                    src="/images/services/residential-villa-construction.jpg"
+                    alt="Modern residential villa construction in Dehradun and Rishikesh"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 30vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-2.5 sm:p-3">
+                    <span className="block text-[11px] sm:text-xs font-bold text-[#F5D782] uppercase tracking-wider">
+                      Residential
+                    </span>
+                    <span className="block text-xs sm:text-sm font-semibold text-white">
+                      Custom Homes &amp; Villas
+                    </span>
+                  </div>
+                </Link>
+
+                <Link
+                  href="/hotel-construction"
+                  className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E7DFCE] shadow-sm bg-[#FAF7F0]"
+                >
+                  <Image
+                    src="/images/projects/resort-evening-led-elevation.jpg"
+                    alt="Hospitality building with warm balcony elevation lighting"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 30vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-2.5 sm:p-3">
+                    <span className="block text-[11px] sm:text-xs font-bold text-[#F5D782] uppercase tracking-wider">
+                      Hospitality
+                    </span>
+                    <span className="block text-xs sm:text-sm font-semibold text-white">
+                      Hotels &amp; Guest Houses
+                    </span>
+                  </div>
+                </Link>
               </div>
             </div>
 
             {/* Bright Quick Quote Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-[#D9A62E]/40 bg-white p-6 sm:p-8 text-[#1E293B] shadow-lg">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C58E17]">
-                  Direct Consultation · {BUSINESS.representative}
-                </p>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1E3A5F] mt-1 mb-4">
-                  Request a Site Assessment &amp; Quote
+              <div className="rounded-2xl border border-[#D9A62E]/50 bg-white p-5 sm:p-8 text-[#1E293B] shadow-lg">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C58E17]">
+                    Direct Consultation
+                  </p>
+                  <span className="rounded-full bg-[#FAF7F0] border border-[#E7DFCE] px-2.5 py-0.5 text-[11px] font-semibold text-[#1E3A5F]">
+                    {BUSINESS.representative}
+                  </span>
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1E3A5F] mb-4">
+                  Get a Free Site Assessment &amp; Quote
                 </h2>
                 <QuoteForm compact />
               </div>
