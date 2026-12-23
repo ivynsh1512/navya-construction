@@ -1,0 +1,39 @@
+# Navya Construction
+
+> Building a Better Tomorrow — Construction and civil works contractor serving Haridwar, Rishikesh, and Dehradun in Uttarakhand, India.
+
+## Business Identity
+- **Official Name:** Navya Construction
+- **Representative:** Nawab Ansari
+- **Phone / WhatsApp:** +91 88648 49626 (https://wa.me/918864849626)
+- **Primary Service Areas:** Haridwar, Rishikesh, Dehradun, and surrounding corridors in Uttarakhand, India
+- **Website:** https://navyaconstruction.in
+
+## Core Services
+- Resort Construction (`/resort-construction/`, `/luxury-resort-construction/`)
+- Hotel & Hospitality Construction (`/hotel-construction/`, `/hospitality-construction/`, `/guest-house-construction/`, `/homestay-construction/`)
+- Residential Construction (`/residential-construction/`, `/home-construction/`, `/villa-construction/`, `/bungalow-construction/`, `/apartment-construction/`, `/house-building-contractor/`, `/turnkey-construction/`)
+- Commercial Construction (`/commercial-construction/`, `/commercial-building-construction/`, `/office-building-construction/`, `/retail-building-construction/`)
+- Civil Construction & Structural Work (`/civil-construction/`, `/civil-work/`, `/building-construction/`)
+- Renovation & Structural Repair (`/building-renovation/`, `/hotel-renovation/`, `/resort-renovation/`, `/residential-renovation/`, `/commercial-renovation/`, `/structural-repair/`)
+
+## Key Locations Covered
+- **Haridwar:** Haridwar, Shivalik Nagar, Jwalapur, Kankhal (`/construction-company-in-haridwar/`)
+- **Rishikesh:** Rishikesh, Tapovan, Shyampur, Raiwala (`/construction-company-in-rishikesh/`, `/resort-construction-in-rishikesh/`)
+- **Dehradun:** Dehradun, Rajpur Road, Sahastradhara Road, Doiwala (`/construction-company-in-dehradun/`, `/residential-construction-in-dehradun/`)
+
+## Important Sections & Sitemaps
+- Homepage: `/`
+- Services Directory (26+ pages): `/services/`
+- Location Directory (120 pages): `/locations/`
+- Project Showcases: `/projects/`
+- Construction Resource Centre (120 articles): `/blog/`
+- Frequently Asked Questions: `/frequently-asked-questions/`
+- Client Feedback & Reviews: `/review/`
+- Contact & WhatsApp Quote: `/contact-us/`
+- Sitemap Index: `/sitemap.xml`
+- Robots: `/robots.txt`
+
+## Hospitality Technology Partner
+- Designed and Developed by HotelFlexi (https://hotelflexi.com)
+- Hospitality Software Guides: `/best-hotel-management-software/`, `/top-10-hotel-management-software/`, `/best-resort-management-software/`, `/best-ai-powered-hotel-management-software/`

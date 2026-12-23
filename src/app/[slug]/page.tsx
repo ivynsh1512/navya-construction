@@ -28,6 +28,7 @@ import { QuoteForm } from "@/components/forms/QuoteForm";
 import {
   buildBreadcrumbSchema,
   buildServiceSchema,
+  buildArticleSchema,
   buildFaqSchema,
   buildLocalBusinessSchema,
 } from "@/lib/seo/schema";
@@ -515,6 +516,15 @@ function SeoGuidePageView({ guide }: { guide: SeoGuidePage }) {
       <JsonLd
         data={[
           buildBreadcrumbSchema(breadcrumbs),
+          buildArticleSchema({
+            title: guide.h1,
+            description: guide.metaDescription,
+            path: `/${guide.slug}`,
+            datePublished: "2026-12-20",
+            dateModified: "2026-12-23",
+            image: "/images/services/hero-resort-uttarakhand.jpg",
+            category: guide.badge,
+          }),
           buildFaqSchema(guide.faqs),
         ]}
       />
